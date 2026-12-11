@@ -71,7 +71,7 @@
 
     <section class="hero">
         <h1>Verified Cash Buyers</h1>
-        <p>Join verified cash buyers, upgrade to Pro for just $100/year, and get first look at off-market deals from homeowners ready to sell fast.</p>
+        <p>Join the verified buyer network — free to join — and get first look at off-market deals from homeowners ready to sell fast.</p>
     </section>
 
     <div class="container">
@@ -168,95 +168,6 @@
             <button type="submit" class="btn-submit">Get Verified &amp; Join Free →</button>
         </form>
         </div><!-- /sec-join -->
-
-        <!-- Pro Membership -->
-        <h2 id="pro" style="margin-top: 80px;">Pro Membership — $100 / year</h2>
-        <div class="buyers-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
-            <div class="buyer-card">
-                <h3>Free</h3>
-                <span class="badge badge-verified">✓ Verified Buyer</span>
-                <ul style="list-style:none; color:#4a5568;">
-                    <li style="padding:6px 0;">✓ Get verified on the platform</li>
-                    <li style="padding:6px 0;">✓ Receive offers on matching homes</li>
-                    <li style="padding:6px 0; color:#a0aec0;">✗ Direct seller contact info</li>
-                    <li style="padding:6px 0; color:#a0aec0;">✗ Off-market deal alerts</li>
-                </ul>
-            </div>
-            <div class="buyer-card" style="border: 2px solid #667eea;">
-                <h3>Pro — $100 / year</h3>
-                <span class="badge badge-pro">★ Recommended</span>
-                <ul style="list-style:none; color:#4a5568;">
-                    <li style="padding:6px 0;">✓ Everything in Free, plus:</li>
-                    <li style="padding:6px 0;">✓ Direct contact info for verified sellers</li>
-                    <li style="padding:6px 0;">✓ First look at off-market deals</li>
-                    <li style="padding:6px 0;">✓ Priority placement in the buyer network</li>
-                    <li style="padding:6px 0; color:#718096;">Renews annually · Cancel anytime</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Subscribe form with payment -->
-        <form id="subscribe-form" style="margin-top: 32px;">
-            <div class="form-row single">
-                <div>
-                    <label for="sub_buyer_id">Your Buyer ID * (shown after registration)</label>
-                    <input type="number" id="sub_buyer_id" name="buyer_id" required min="1" placeholder="e.g. 4">
-                </div>
-            </div>
-            
-            <!-- Payment card details -->
-            <h3 style="margin-top: 24px; margin-bottom: 16px;">Payment Information</h3>
-            <div class="form-row single">
-                <div>
-                    <label for="cardholder_name">Cardholder Name *</label>
-                    <input type="text" id="cardholder_name" name="cardholder_name" required placeholder="John Doe" minlength="2">
-                </div>
-            </div>
-            
-            <div class="form-row single">
-                <div>
-                    <label for="card_number">Card Number *</label>
-                    <input type="text" id="card_number" name="card_number" required placeholder="1234 5678 9012 3456" pattern="[0-9 ]{13,19}" maxlength="19">
-                    <small style="color:#718096;">Demo mode: any valid card number format is accepted</small>
-                </div>
-            </div>
-            
-            <div class="form-row" style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:16px;">
-                <div>
-                    <label for="expiry_month">Exp. Month *</label>
-                    <select id="expiry_month" name="expiry_month" required>
-                        <option value="">MM</option>
-                        <option value="01">01</option>
-                        <option value="02">02</option>
-                        <option value="03">03</option>
-                        <option value="04">04</option>
-                        <option value="05">05</option>
-                        <option value="06">06</option>
-                        <option value="07">07</option>
-                        <option value="08">08</option>
-                        <option value="09">09</option>
-                        <option value="10">10</option>
-                        <option value="11">11</option>
-                        <option value="12">12</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="expiry_year">Exp. Year *</label>
-                    <input type="text" id="expiry_year" name="expiry_year" required placeholder="2027" pattern="[0-9]{4}" maxlength="4">
-                </div>
-                <div>
-                    <label for="cvv">CVV *</label>
-                    <input type="text" id="cvv" name="cvv" required placeholder="123" pattern="[0-9]{3,4}" maxlength="4">
-                </div>
-            </div>
-            
-            <div style="background:#e6fffa; border-left: 4px solid #48bb78; padding: 12px; margin-top: 16px; border-radius: 4px;">
-                <strong>💳 Payment Summary</strong><br>
-                Amount: $100.00 · Billing: Annual · Next renewal: 365 days from today
-            </div>
-            
-            <button type="submit" class="btn-submit">Pay $100/year with Card →</button>
-        </form>
     </div>
 
     <script>
@@ -289,7 +200,7 @@
                 
                 if (res.ok) {
                     const result = await res.json();
-                    alert(`✅ Registration submitted!\n\nYour buyer ID: ${result.buyer_id}\nStatus: Pending verification\n\nWe'll verify your credentials within 48 hours. Once verified, upgrade to Pro ($100/year) on this page to unlock direct seller contacts.`);
+                    alert(`✅ Registration submitted!\n\nYour buyer ID: ${result.buyer_id}\nStatus: Pending verification\n\nWe'll verify your credentials within 48 hours and start matching you with off-market homes that fit your criteria.`);
                     e.target.reset();
                     e.target.reset();
                 } else {
@@ -301,76 +212,6 @@
             }
         });
 
-        // Is live Stripe Checkout configured on the server? (async — defaults to demo mode)
-        let STRIPE_LIVE_MODE = false;
-        fetch('/api/config')
-            .then(r => r.json())
-            .then(cfg => { STRIPE_LIVE_MODE = (cfg.mode === 'live'); })
-            .catch(() => {});
-
-        // Show payment result banner from Stripe redirect
-        (() => {
-            const p = new URLSearchParams(location.search).get('payment');
-            if (p === 'success') alert('Payment successful! Your Pro membership has been activated. Check your email for the receipt.');
-            if (p === 'cancelled') alert('Payment cancelled — no charge was made.');
-        })();
-
-        // Pro membership subscription with payment ($100/year)
-        document.getElementById('subscribe-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            const buyerId = document.getElementById('sub_buyer_id').value.trim();
-            if (!buyerId) { alert('Please enter your Buyer ID.'); return; }
-
-            // LIVE MODE: send the buyer to Stripe's secure Checkout page
-            if (STRIPE_LIVE_MODE) {
-                try {
-                    const res = await fetch('/api/buyers/' + buyerId + '/checkout-session', { method: 'POST' });
-                    const data = await res.json();
-                    if (res.ok && data.checkout_url) {
-                        window.location.href = data.checkout_url;
-                        return;
-                    }
-                    alert(data.detail || 'Could not start checkout — please try again.');
-                } catch (err) {
-                    alert('Could not reach the payment service. Please try again.');
-                }
-                return;
-            }
-
-            // DEMO MODE: simulated card form below
-            
-            // Collect payment information
-            const paymentData = {
-                card_number: document.getElementById('card_number').value.replace(/[^0-9]/g, ''),  // Remove spaces
-                cardholder_name: document.getElementById('cardholder_name').value,
-                expiry_month: document.getElementById('expiry_month').value,
-                expiry_year: document.getElementById('expiry_year').value,
-                cvv: document.getElementById('cvv').value,
-                amount_usd: 100.00
-            };
-            
-            try {
-                const res = await fetch('/api/buyers/' + buyerId + '/subscribe/payment', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(paymentData)
-                });
-                
-                const data = await res.json();
-                
-                if (res.ok && data.status === 'payment_processed') {
-                    alert('💳 Payment Successful!\n\nTransaction ID: ' + data.transaction_id + '\nCard ending: ****' + data.card_last4 + '\nPro membership valid until: ' + data.expires_at.slice(0, 10));
-                } else if (data.status === 'already_pro') {
-                    alert('You are already a Pro member until ' + data.expires_at.slice(0, 10) + '.');
-                } else {
-                    alert(data.detail || 'Payment failed — please check your information and try again.');
-                }
-            } catch (err) {
-                console.error('Payment error:', err);
-                alert('Could not process payment. Please check the server logs and try again.');
-            }
-        });
     </script>
 </body>
 </html>

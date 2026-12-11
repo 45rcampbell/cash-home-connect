@@ -119,7 +119,7 @@ class BuyerMembership(str, Enum):
 
 # Membership tiers for cash buyers (pricing model)
 MEMBERSHIP_PRICE_PER_YEAR = 100.0   # USD per year (Pro plan)
-DEAL_CLOSE_FEE = 1000.0             # flat platform fee charged per closed deal
+DEAL_CLOSE_FEE = 1000.0             # flat platform fee — paid by the BUYER at closing, seller gets full price
 
 
 class SellerHome(BaseModel):
@@ -937,7 +937,7 @@ async def close_deal(offer_id: int, request: Request):
     now = datetime.utcnow()
     offer.status = OfferStatus.CLOSED
     offer.closed_at = now
-    offer.closed_fee_amount = DEAL_CLOSE_FEE  # flat $1,000 per closed deal
+    offer.closed_fee_amount = DEAL_CLOSE_FEE  # flat $1,000 paid by the buyer (seller pays nothing)
     save_offers()
     
     # Send email notifications to both seller and buyer
@@ -952,8 +952,9 @@ async def close_deal(offer_id: int, request: Request):
             <li><strong>Final Sale Price:</strong> ${offer.offer_amount:,.0f}</li>
             <li><strong>Buyer:</strong> {buyer.company_name}</li>
             <li><strong>Closing Date:</strong> {now.date()}</li>
+            <li><strong>You received:</strong> ${offer.offer_amount:,.0f} — the full sale price, no fees deducted</li>
         </ul>
-        <p>The funds have been transferred to you. If you have any questions about the transaction, please don't hesitate to reach out.</p>
+        <p>The funds have been transferred to you in full. If you have any questions about the transaction, please don't hesitate to reach out.</p>
         <p><strong>The CashHome Connect Team</strong></p>
         """
     )
@@ -969,8 +970,9 @@ async def close_deal(offer_id: int, request: Request):
             <li><strong>Purchase Price:</strong> ${offer.offer_amount:,.0f}</li>
             <li><strong>Seller:</strong> {home.seller_name}</li>
             <li><strong>Closing Date:</strong> {now.date()}</li>
+            <li><strong>Buyer closing fee:</strong> ${DEAL_CLOSE_FEE:,.0f} (one-time flat fee)</li>
         </ul>
-        <p>We're glad we could facilitate this transaction for you. If you're interested in becoming a Pro member for even more access to verified sellers, let us know!</p>
+        <p>You got the full purchase price — no fees taken from the seller. If you're interested in becoming a Pro member for even more access to verified sellers, let us know!</p>
         <p><strong>The CashHome Connect Team</strong></p>
         """
     )
@@ -980,11 +982,11 @@ async def close_deal(offer_id: int, request: Request):
         "offer_id": offer.id,
         "home_address": home.address,
         "deal_amount": offer.offer_amount,
-        "platform_fee": DEAL_CLOSE_FEE,
-        "seller_receives": offer.offer_amount - DEAL_CLOSE_FEE,
+        "buyer_closing_fee": DEAL_CLOSE_FEE,
+        "seller_receives": offer.offer_amount,
         "buyer_company": buyer.company_name,
         "closed_at": now,
-        "message": f"Deal closed! Flat fee of ${DEAL_CLOSE_FEE:,.0f} recorded. Seller receives ${offer.offer_amount - DEAL_CLOSE_FEE:,.0f}.",
+        "message": f"Deal closed! Buyer paid the flat ${DEAL_CLOSE_FEE:,.0f} closing fee. Seller received the full ${offer.offer_amount:,.0f}.",
     }
 
 

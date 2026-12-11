@@ -154,13 +154,13 @@
                 {% elif offer.status.value == 'accepted' %}
                 <div style="margin-top: 12px;">
                     <button class="btn-close-deal" onclick="closeDeal({{ offer.id }})">🔒 Mark Deal Closed</button>
-                    <p style="color:#718096; font-size:0.85rem; margin-top:8px;">A flat $1,000 platform fee is recorded when you close — no percentage commissions.</p>
+                    <p style="color:#718096; font-size:0.85rem; margin-top:8px;">Nothing deducted from you. The buyer pays the $1,000 platform fee at closing.</p>
                 </div>
                 {% elif offer.status.value == 'closed' %}
                 <div style="margin-top: 12px; background:#f0fff4; border-radius:8px; padding:12px; color:#22543d; font-size:0.9rem;">
                     ✓ Closed {{ offer.closed_at.strftime('%b %d, %Y') if offer.closed_at else '' }} ·
-                    Platform fee: ${{ "{:,.0f}".format(offer.closed_fee_amount) }} ·
-                    You received: <strong>${{ "{:,.0f}".format(offer.offer_amount - offer.closed_fee_amount) }}</strong>
+                    Buyer-paid closing fee: ${{ "{:,.0f}".format(offer.closed_fee_amount) }} ·
+                    You received (full amount): <strong>${{ "{:,.0f}".format(offer.offer_amount) }}</strong>
                 </div>
                 {% endif %}
             </div>
@@ -177,7 +177,7 @@
 
     <script>
         async function closeDeal(offerId) {
-            if (!confirm('Mark this deal as closed? A flat $1,000 platform fee will be recorded.')) return;
+            if (!confirm('Mark this deal as closed? The buyer will pay the $1,000 platform fee \u2014 you receive the full sale price.')) return;
             try {
                 const r = await fetch('/api/offers/' + offerId + '/close', { method: 'POST' });
                 if (!r.ok) throw new Error('Server returned ' + r.status);
