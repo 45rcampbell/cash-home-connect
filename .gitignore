@@ -1,0 +1,14 @@
+# Secrets — NEVER push these
+.env
+.secret_key
+
+# Database & logs
+cashhome.db
+*.log
+server.log
+server_run.log
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/

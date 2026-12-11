@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — CashHome Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f7fafc; color: #1a202c; line-height: 1.6; }
+        nav { background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; padding: 16px 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #2d3748; text-decoration: none; }
+        .logo span { color: #667eea; }
+        .nav-links a { margin-left: 32px; color: #4a5568; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: #667eea; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 24px; }
+        h2 { font-size: 1.8rem; margin-bottom: 20px; color: #2d3748; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 48px; }
+        .stat-card { background: white; border-radius: 12px; padding: 24px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .stat-number { font-size: 2.5rem; font-weight: 800; color: #667eea; margin-bottom: 8px; }
+        .stat-label { font-size: 0.9rem; color: #718096; text-transform: uppercase; letter-spacing: 0.5px; }
+        .section { background: white; border-radius: 12px; padding: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 40px; }
+        .buyer-card { border-left: 4px solid #667eea; padding-left: 20px; margin-bottom: 24px; }
+        .buyer-header { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 12px; }
+        .buyer-name { font-size: 1.2rem; font-weight: 700; color: #2d3748; }
+        .buyer-meta { color: #718096; font-size: 0.95rem; margin-top: 4px; }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+        .badge-pending { background: #fef5cb; color: #975a16; }
+        .badge-verified { background: #c6f6d5; color: #22543d; }
+        .badge-denied { background: #fed7d7; color: #822727; }
+        .badge-pro { background: #fefcbf; color: #744210; margin-left: 6px; }
+        .actions { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn { border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: opacity 0.2s; }
+        .btn:hover { opacity: 0.85; }
+        .btn-verify { background: #48bb78; color: white; }
+        .btn-deny { background: #f56565; color: white; }
+        .home-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #edf2f7; }
+        .empty-state { text-align: center; padding: 48px 24px; color: #a0aec0; }
+        @media (max-width: 640px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">CashHome<span>Connect</span></a>
+            <div class="nav-links">
+                <a href="/list-your-home">Sell My Home</a>
+                <a href="/for-buyers">Cash Buyers</a>
+                <a href="/admin" class="active">Admin</a>
+                <form method="post" action="/admin/logout" style="display:inline; margin-left:32px;">
+                    <button type="submit" style="background:none;border:none;color:#4a5568;font-weight:500;font-size:inherit;font-family:inherit;cursor:pointer;padding:0;">Log out</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>📊 Platform Overview</h2>
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-number" id="stat-homes">-</div><div class="stat-label">Total Homes</div></div>
+            <div class="stat-card"><div class="stat-number" id="stat-verified">-</div><div class="stat-label">Verified Buyers</div></div>
+            <div class="stat-card"><div class="stat-number" id="stat-pending">-</div><div class="stat-label">Pending Buyers</div></div>
+            <div class="stat-card"><div class="stat-number" id="stat-offers">-</div><div class="stat-label">Offers</div></div>
+            <div class="stat-card"><div class="stat-number" id="stat-closed">-</div><div class="stat-label">Closed Deals</div></div>
+            <div class="stat-card"><div class="stat-number" id="stat-revenue">-</div><div class="stat-label">Platform Revenue</div></div>
+            <div class="stat-card"><div class="stat-number" id="stat-pro">-</div><div class="stat-label">Pro Members</div></div>
+        </div>
+
+        <!-- Pending Buyer Verification -->
+        <div class="section">
+            <h2>🔍 Buyer Verification Queue</h2>
+            {% if pending_buyers %}
+                {% for buyer in pending_buyers %}
+                <div class="buyer-card" id="buyer-{{ buyer.id }}">
+                    <div class="buyer-header">
+                        <div>
+                            <div class="buyer-name">{{ buyer.company_name }}</div>
+                            <div class="buyer-meta">Contact: {{ buyer.contact_name }} · {{ buyer.email }} · {{ buyer.phone }}</div>
+                            <div class="buyer-meta">Service areas: {{ buyer.service_areas | join(', ') }} · Min offer: {{ "%.0f"|format(buyer.min_offer_pct) }}%</div>
+                        </div>
+                        <span class="badge badge-pending">⏳ Pending</span>
+                    </div>
+                    {% if buyer.proof_of_funds_url %}
+                    <p style="margin-top: 10px;"><a href="{{ buyer.proof_of_funds_url }}" target="_blank" style="color:#667eea;font-weight:600;">📎 View proof of funds</a></p>
+                    {% else %}
+                    <p style="margin-top: 10px; color:#e53e3e; font-size:0.9rem;">⚠️ No proof of funds uploaded</p>
+                    {% endif %}
+                    <div class="actions">
+                        <button class="btn btn-verify" onclick="verifyBuyer({{ buyer.id }})">✓ Verify Buyer</button>
+                        <button class="btn btn-deny" onclick="denyBuyer({{ buyer.id }})">✗ Deny</button>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">🎉 No buyers awaiting verification.</div>
+            {% endif %}
+        </div>
+
+        <!-- Verified Buyers -->
+        <div class="section">
+            <h2>✅ Verified Cash Buyers</h2>
+            {% if verified_buyers %}
+                {% for buyer in verified_buyers %}
+                <div class="buyer-card">
+                    <div class="buyer-header">
+                        <div>
+                            <div class="buyer-name">{{ buyer.company_name }}</div>
+                            <div class="buyer-meta">{{ buyer.email }} · {{ buyer.phone }}</div>
+                            <div class="buyer-meta">Verified {{ buyer.verified_at.strftime('%b %d, %Y') if buyer.verified_at else '' }}{% if buyer.membership and buyer.membership.value == 'pro' and buyer.membership_expires_at %} · ★ Pro until {{ buyer.membership_expires_at.strftime('%b %d, %Y') }}{% endif %}</div>
+                        </div>
+                        <span class="badge badge-verified">✓ Verified</span>{% if buyer.membership and buyer.membership.value == 'pro' %}<span class="badge badge-pro">★ Pro</span>{% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">No verified buyers yet.</div>
+            {% endif %}
+        </div>
+
+        <!-- Denied Buyers -->
+        {% if denied_buyers %}
+        <div class="section">
+            <h2>🚫 Denied Buyers</h2>
+            {% for buyer in denied_buyers %}
+            <div class="buyer-card" style="border-left-color:#e53e3e;">
+                <div class="buyer-header">
+                    <div>
+                        <div class="buyer-name">{{ buyer.company_name }}</div>
+                        <div class="buyer-meta">{{ buyer.email }}</div>
+                    </div>
+                    <span class="badge badge-denied">✗ Denied</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        async function loadStats() {
+            try {
+                const r = await fetch('/api/admin/stats');
+                const s = await r.json();
+                document.getElementById('stat-homes').textContent = s.total_homes;
+                document.getElementById('stat-verified').textContent = s.verified_buyers;
+                document.getElementById('stat-pending').textContent = s.pending_buyers;
+                document.getElementById('stat-offers').textContent = s.offers_received;
+                document.getElementById('stat-closed').textContent = s.closed_deals;
+                document.getElementById('stat-revenue').textContent = '$' + Number(s.platform_revenue).toLocaleString();
+                document.getElementById('stat-pro').textContent = s.pro_members;
+            } catch (e) { console.error(e); }
+        }
+
+        async function verifyBuyer(id) {
+            if (!confirm('Verify this buyer?')) return;
+            const r = await fetch('/api/buyers/' + id + '/verify', { method: 'POST' });
+            const d = await r.json();
+            alert(d.status === 'verified' ? 'Buyer verified!' : 'Error');
+            location.reload();
+        }
+
+        async function denyBuyer(id) {
+            const reason = prompt('Denial reason:', 'Proof of funds could not be verified.');
+            if (reason === null) return;
+            const r = await fetch('/api/buyers/' + id + '/deny?reason=' + encodeURIComponent(reason), { method: 'POST' });
+            const d = await r.json();
+            alert(d.status === 'denied' ? 'Buyer denied.' : 'Error');
+            location.reload();
+        }
+
+        loadStats();
+    </script>
+</body>
+</html>

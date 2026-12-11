@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — CashHome Connect</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card {
+            background: #fff; border-radius: 16px; padding: 40px 36px; width: 100%; max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.25); margin: 20px;
+        }
+        h1 { font-size: 1.4rem; color: #1a202c; text-align: center; margin-bottom: 4px; }
+        .subtitle { text-align: center; color: #718096; font-size: .95rem; margin-bottom: 28px; }
+        label { display: block; font-weight: 600; color: #4a5568; margin-bottom: 8px; font-size: .9rem; }
+        input[type=password] {
+            width: 100%; padding: 13px 14px; border: 2px solid #e2e8f0; border-radius: 10px;
+            font-size: 1rem; outline: none; transition: border-color .2s;
+        }
+        input[type=password]:focus { border-color: #667eea; }
+        button {
+            width: 100%; margin-top: 20px; padding: 14px; border: none; border-radius: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2); color: #fff;
+            font-size: 1rem; font-weight: 700; cursor: pointer; transition: opacity .2s;
+        }
+        button:hover { opacity: .9; }
+        .error-banner {
+            background: #fed7d7; color: #c53030; border-radius: 8px; padding: 10px 14px;
+            margin-bottom: 20px; font-size: .9rem; text-align: center;
+        }
+        .hint { margin-top: 18px; font-size: .8rem; color: #a0aec0; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>CashHome Connect</h1>
+        <p class="subtitle">Admin Panel — sign in to continue</p>
+        {% if error %}
+        <div class="error-banner">❌ Incorrect password. Please try again.</div>
+        {% endif %}
+        <form method="post" action="/admin/login">
+            <label for="password">Admin Password</label>
+            <input type="password" id="password" name="password" required autofocus autocomplete="current-password">
+            <button type="submit">Log In</button>
+        </form>
+        <p class="hint">Sessions last 7 days. Set the ADMIN_PASSWORD environment variable to change this.</p>
+    </div>
+</body>
+</html>

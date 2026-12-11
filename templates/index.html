@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CashHome Connect — Sell Your Home Fast for Cash</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1a202c; line-height: 1.6; background: #f7fafc; }
+        
+        /* Navigation */
+        nav { background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; padding: 16px 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; }
+        .logo { font-size: 1.4rem; font-weight: 800; color: #2d3748; text-decoration: none; letter-spacing: -0.5px; }
+        .logo span { color: #667eea; }
+        .nav-links a { margin-left: 32px; color: #4a5568; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: #667eea; }
+        
+        /* Hero */
+        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 90px 24px 80px; text-align: center; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 260px; height: 260px; border-radius: 50%; background: rgba(255,255,255,0.08); }
+.hero::after { content: ''; position: absolute; bottom: -80px; left: -40px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,0.06); }
+        .hero h1 { font-size: 3rem; margin-bottom: 16px; font-weight: 800; line-height: 1.2; }
+        .hero p { font-size: 1.25rem; opacity: 0.95; max-width: 600px; margin: 0 auto 32px; }
+        .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 14px 32px; border-radius: 8px; font-size: 1.05rem; font-weight: 600; text-decoration: none; transition: all 0.2s; display: inline-block; border: none; cursor: pointer; }
+        .btn-white { background: white; color: #667eea; box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+        .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0,0,0,0.15); }
+        .btn-outline { background: transparent; color: white; border: 2px solid white; }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); }
+        
+        /* How It Works */
+        .how-it-works { padding: 80px 24px; background: white; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 16px; color: #2d3748; }
+        .section-subtitle { text-align: center; font-size: 1.125rem; color: #718096; margin-bottom: 60px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; }
+        .step { text-align: center; padding: 32px 24px; }
+        .step-icon { width: 64px; height: 64px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.8rem; }
+        .step h3 { font-size: 1.25rem; margin-bottom: 12px; color: #2d3748; }
+        .step p { color: #718096; line-height: 1.6; }
+        
+        /* Listings Preview */
+        .listings-preview { padding: 80px 24px; background: #f7fafc; }
+        .homes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; margin-top: 40px; }
+        .home-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s; }
+        .home-card:hover { transform: translateY(-4px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+        .home-image { width: 100%; height: 200px; background: linear-gradient(135deg, #e2e8f0, #cbd5e0); display: flex; align-items: center; justify-content: center; color: #a0aec0; font-size: 3rem; }
+        .home-details { padding: 20px; }
+        .home-price { font-size: 1.75rem; font-weight: 700; color: #667eea; margin-bottom: 8px; }
+        .home-address { color: #4a5568; font-size: 0.95rem; line-height: 1.5; }
+        .home-specs { display: flex; gap: 16px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0; color: #718096; font-size: 0.9rem; }
+        
+        /* Stats */
+        .stats { padding: 80px 24px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 900px; margin: 60px auto 0; }
+        .stat-item h3 { font-size: 2.5rem; font-weight: 800; margin-bottom: 8px; }
+        .stat-item p { opacity: 0.9; font-size: 1rem; }
+        
+        /* Footer */
+        footer { background: #2d3748; color: white; padding: 60px 24px 32px; text-align: center; }
+        .footer-links { display: flex; justify-content: center; gap: 32px; margin-bottom: 32px; flex-wrap: wrap; }
+        .footer-links a { color: #cbd5e0; text-decoration: none; transition: color 0.2s; }
+        .footer-links a:hover { color: white; }
+        .copyright { color: #718096; font-size: 0.9rem; }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links a { margin-left: 16px; font-size: 0.95rem; }
+            .steps, .homes-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#667eea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-5px;margin-right:6px;"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><circle cx="12" cy="14" r="2.5" fill="#667eea" stroke="none"/></svg>CashHome<span>Connect</span></a>
+            <div class="nav-links">
+                <a href="/list-your-home">Sell My Home</a>
+                <a href="/for-buyers">Cash Buyers</a>
+                <a href="/dashboard">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Sell Your Home Fast for Cash</h1>
+        <p>Connect directly with verified cash buyers. No agents, no commissions, no waiting — just a fair deal in days.</p>
+        <div class="cta-buttons">
+            <a href="/list-your-home" class="btn btn-white">List My Home →</a>
+            <a href="/for-buyers" class="btn btn-outline">Find Cash Buyers</a>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Three simple steps to sell your home for cash without the hassle.</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">🏠</div>
+                    <h3>1. List Your Property</h3>
+                    <p>Tell us about your home — location, condition, and desired timeline. It takes 5 minutes.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">💰</div>
+                    <h3>2. Receive Offers</h3>
+                    <p>Verified cash buyers review your listing and send offers directly. Compare and choose the best one.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">✅</div>
+                    <h3>3. Close & Get Paid</h3>
+                    <p>Accept an offer, sign the agreement, and receive cash in as little as 7-14 days.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Strip -->
+    <section style="background:#f7fafc; padding: 64px 24px;">
+        <div class="container" style="max-width:1000px; margin:0 auto;">
+            <h2 class="section-title">Simple, Transparent Pricing</h2>
+            <p class="section-subtitle">You only pay when your home actually sells.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:24px; margin-top:32px;">
+                <div style="flex:1 1 300px; background:white; border-radius:12px; padding:28px; box-shadow:0 2px 8px rgba(0,0,0,0.08); border-top:4px solid #667eea;">
+                    <h3 style="font-size:1.3rem; margin-bottom:8px;">For Sellers</h3>
+                    <div style="font-size:2rem; font-weight:800; color:#667eea; margin-bottom:12px;">$0 to list · $1,000 at closing</div>
+                    <p style="color:#4a5568;">A flat fee only when your home sells — no 6% commissions, no hidden costs. On a $250k home that's about $14,000 more in your pocket than using an agent.</p>
+                    <a href="/list-your-home" style="display:inline-block; margin-top:16px; color:#667eea; font-weight:700; text-decoration:none;">List My Home →</a>
+                </div>
+                <div style="flex:1 1 300px; background:white; border-radius:12px; padding:28px; box-shadow:0 2px 8px rgba(0,0,0,0.08); border-top:4px solid #764ba2;">
+                    <h3 style="font-size:1.3rem; margin-bottom:8px;">For Cash Buyers</h3>
+                    <div style="font-size:2rem; font-weight:800; color:#764ba2; margin-bottom:12px;">$100 / year</div>
+                    <p style="color:#4a5568;">Pro membership for verified cash buyers: direct access to off-market deals, seller contact info, and priority placement in the network.</p>
+                    <a href="/for-buyers" style="display:inline-block; margin-top:16px; color:#764ba2; font-weight:700; text-decoration:none;">Join as a Buyer →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Listings Preview -->
+    {% if homes %}
+    <section class="listings-preview">
+        <div class="container">
+            <h2 class="section-title">Recent Cash Sales</h2>
+            <p class="section-subtitle">See how quickly homeowners are selling their properties.</p>
+            <div class="homes-grid">
+                {% for home in homes[:3] %}
+                <div class="home-card">
+                    <div class="home-image">🏠</div>
+                    <div class="home-details">
+                        <div class="home-price">${{ "{:,.0f}".format(home.asking_price) }}</div>
+                        <div class="home-address">
+                            {{ home.address }}<br>
+                            {{ home.city }}, {{ home.state }} {{ home.zip_code }}
+                        </div>
+                        <div class="home-specs">
+                            <span>🛏️ {{ home.bedrooms }} bd</span>
+                            <span>🚿 {{ home.bathrooms }} ba</span>
+                            <span>📐 {{ "{:,}".format(home.square_feet) }} sqft</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <h2 class="section-title">The Numbers Don't Lie</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">Join thousands of homeowners who sold fast.</p>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>{{ buyers_count }}+</h3>
+                    <p>Verified Cash Buyers</p>
+                </div>
+                <div class="stat-item">
+                    <h3>14 Days</h3>
+                    <p>Average Close Time</p>
+                </div>
+                <div class="stat-item">
+                    <h3>0%</h3>
+                    <p>Commissions & Fees</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="/list-your-home">Sell Your Home</a>
+                <a href="/for-buyers">For Buyers</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <p class="copyright">&copy; 2026 CashHome Connect. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
