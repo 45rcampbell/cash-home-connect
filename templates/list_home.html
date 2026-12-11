@@ -3,48 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>List Your Home — CashHome Connect</title>
+    <title>List My Home — CashHome Connect</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; background: #f7fafc; color: #1a202c; line-height: 1.6; }
-        
+
         nav { background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; padding: 16px 0; }
         .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; }
         .logo { font-size: 1.5rem; font-weight: 700; color: #2d3748; text-decoration: none; }
         .logo span { color: #667eea; }
         .nav-links a { margin-left: 32px; color: #4a5568; text-decoration: none; font-weight: 500; transition: color 0.2s; }
-        .nav-links a:hover { color: #667eea; }
-        
-        .page-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 24px; text-align: center; }
-        .page-header h1 { font-size: 2.5rem; margin-bottom: 12px; font-weight: 800; }
-        .page-header p { font-size: 1.1rem; opacity: 0.9; }
-        
-        .container { max-width: 800px; margin: 60px auto; padding: 0 24px; }
-        
-        form { background: white; border-radius: 12px; padding: 40px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-        .form-section { margin-bottom: 32px; }
-        .form-section:last-child { margin-bottom: 0; }
-        .section-title { font-size: 1.5rem; font-weight: 700; color: #2d3748; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #e2e8f0; }
-        
-        label { display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568; font-size: 0.95rem; }
-        input, select, textarea { width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1rem; font-family: inherit; transition: all 0.2s; }
-        input:focus, select:focus, textarea:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,0.1); }
-        
+        .nav-links a:hover, .nav-links a.active { color: #667eea; }
+        .nav-links a.nav-pill { margin-left: 24px; background: #38b2ac; color: #ffffff !important; padding: 7px 16px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; box-shadow: 0 2px 6px rgba(56,178,172,0.35); transition: transform .2s, box-shadow .2s, background .2s; }
+        .nav-links a.nav-pill:hover { background: #319795; color: #ffffff !important; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(56,178,172,0.45); }
+
+        .page-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; padding: 56px 24px 48px; }
+        .page-header h1 { font-size: 2.4rem; margin-bottom: 10px; font-weight: 800; }
+        .page-header p { font-size: 1.15rem; opacity: 0.92; max-width: 620px; margin: 0 auto; }
+
+        /* Progress stepper */
+        .steps-bar { max-width: 760px; margin: -28px auto 0; padding: 0 24px; display: flex; gap: 12px; }
+        .step-dot { flex: 1; background: white; border-radius: 12px; padding: 12px 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 10px; opacity: 0.55; transition: all .25s; }
+        .step-dot.active { opacity: 1; border-top: 3px solid #667eea; }
+        .step-dot.done { opacity: 1; background: #f0fff4; }
+        .step-num { width: 30px; height: 30px; border-radius: 50%; background: #e2e8f0; color: #718096; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0; }
+        .step-dot.active .step-num { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+        .step-dot.done .step-num { background: #48bb78; color: white; }
+        .step-label { font-weight: 600; font-size: 0.95rem; color: #2d3748; white-space: nowrap; }
+
+        .container { max-width: 760px; margin: 40px auto 80px; padding: 0 24px; }
+
+        .trust-row { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; margin-bottom: 32px; }
+        .trust-item { font-size: 0.9rem; color: #4a5568; background: white; padding: 8px 14px; border-radius: 999px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+
+        form { background: white; border-radius: 16px; padding: 40px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        .step-panel { display: none; animation: fadeIn .3s ease; }
+        .step-panel.visible { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+        .section-title { font-size: 1.4rem; color: #2d3748; margin-bottom: 6px; }
+        .section-hint { color: #718096; font-size: 0.95rem; margin-bottom: 24px; }
+
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
         .form-row.single { grid-template-columns: 1fr; }
-        .form-group { display: flex; flex-direction: column; }
-        
-        .btn-submit { width: 100%; padding: 16px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; margin-top: 24px; }
-        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(102,126,234,0.3); }
-        
-        .info-box { background: #ebf4ff; border-left: 4px solid #667eea; padding: 16px; border-radius: 8px; margin-bottom: 32px; }
-        .info-box p { color: #2d3748; font-size: 0.95rem; line-height: 1.6; }
-        
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568; }
+        input, select { width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem; font-family: inherit; background: white; color: #1a202c; transition: border-color .2s, box-shadow .2s; }
+        input:focus, select:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,0.12); }
+
+        .btn-continue, .btn-back { padding: 14px 28px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: transform .2s, box-shadow .2s; border: none; font-family: inherit; }
+        .btn-continue { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; flex-grow: 1; max-width: 260px; }
+        .btn-continue:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(102,126,234,0.3); }
+        .btn-back { background: #edf2f7; color: #4a5568; margin-right: 14px; }
+        .btn-back:hover { background: #e2e8f0; }
+
+        .wizard-nav { display: flex; align-items: center; margin-top: 32px; }
+        .time-hint { text-align: center; color: #718096; font-size: 0.9rem; margin-top: 20px; }
+
+        /* Success card */
+        .success-card { background: white; border-radius: 16px; padding: 48px 40px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); text-align: center; }
+        .success-emoji { font-size: 3.5rem; margin-bottom: 16px; }
+        .success-card h2 { color: #2d3748; font-size: 1.9rem; margin-bottom: 8px; }
+        .success-id { display: inline-block; background: #f0fff4; color: #22543d; font-weight: 700; padding: 6px 16px; border-radius: 999px; margin: 12px 0 24px; }
+        .next-steps { text-align: left; background: #ebf4ff; border-left: 4px solid #667eea; padding: 18px 20px; border-radius: 8px; margin-bottom: 28px; }
+        .next-steps li { margin: 6px 0 6px 18px; color: #2d3748; list-style: disc; }
+        .success-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
         @media (max-width: 640px) {
             .form-row { grid-template-columns: 1fr; }
-            form { padding: 24px; }
-            .page-header h1 { font-size: 1.8rem; }
+            form, .success-card { padding: 24px; }
+            .page-header h1 { font-size: 1.7rem; }
+            .steps-bar { gap: 6px; }
+            .step-label { display: none; }
         }
     </style>
 </head>
@@ -53,28 +83,38 @@
         <div class="nav-container">
             <a href="/" class="logo">CashHome<span>Connect</span></a>
             <div class="nav-links">
-                <a href="/list-your-home">Sell My Home</a>
+                <a href="/list-your-home" class="active">Sell My Home</a>
                 <a href="/for-buyers">Cash Buyers</a>
+                <a href="/for-buyers#join" class="nav-pill">Join as Buyer</a>
                 <a href="/dashboard">Dashboard</a>
             </div>
         </div>
     </nav>
 
     <section class="page-header">
-        <h1>List Your Home for Cash</h1>
-        <p>Get offers from verified cash buyers in minutes, not months.</p>
+        <h1>List Your Home in About 5 Minutes ⏱️</h1>
+        <p>Three quick steps, no agents involved. Free to list — you only pay a small flat fee if (and when) your home actually sells.</p>
     </section>
 
+    <!-- Progress stepper -->
+    <div class="steps-bar">
+        <div class="step-dot active" id="dot-1"><span class="step-num">1</span><span class="step-label">📍 Where is it?</span></div>
+        <div class="step-dot" id="dot-2"><span class="step-num">2</span><span class="step-label">🏠 What's it like?</span></div>
+        <div class="step-dot" id="dot-3"><span class="step-num">3</span><span class="step-label">📞 How to reach you</span></div>
+    </div>
+
     <div class="container">
-        <div class="info-box">
-            <p><strong>💡 Why sell for cash?</strong> No agents, no showings, no waiting 60+ days to close. Get a fair offer from a buyer with proof of funds and close in as little as 7-14 days.</p>
-            <p style="margin-top: 8px;"><strong>💸 Transparent pricing:</strong> Listing your home is free, and we charge a flat <strong>$1,000</strong> only when your home actually closes. On a $250,000 home, a traditional agent's 6% commission would cost you about $15,000 — so you keep roughly <strong>$14,000 more</strong> in your pocket.</p>
+        <div class="trust-row">
+            <span class="trust-item">🆓 Free to list</span>
+            <span class="trust-item">💸 No 6% commissions — flat fee only at closing</span>
+            <span class="trust-item">🔒 Private until an offer lands</span>
         </div>
 
-        <form id="home-form">
-            <!-- Property Details -->
-            <div class="form-section">
-                <h2 class="section-title">🏠 Property Address</h2>
+        <form id="home-form" novalidate>
+            <!-- STEP 1: Location -->
+            <div class="step-panel visible" id="panel-1">
+                <h2 class="section-title">📍 Where's your home?</h2>
+                <p class="section-hint">Just the address — buyers can't see it until you're ready, and only when an offer comes in.</p>
                 <div class="form-row single">
                     <div class="form-group">
                         <label for="address">Street Address *</label>
@@ -118,9 +158,10 @@
                 </div>
             </div>
 
-            <!-- Property Specs -->
-            <div class="form-section">
-                <h2 class="section-title">📐 Home Details</h2>
+            <!-- STEP 2: Home details -->
+            <div class="step-panel" id="panel-2">
+                <h2 class="section-title">🏠 What are you working with?</h2>
+                <p class="section-hint">No need for perfection — rough numbers are totally fine. Buyers care about the big picture first.</p>
                 <div class="form-row">
                     <div class="form-group">
                         <label for="bedrooms">Bedrooms *</label>
@@ -135,6 +176,7 @@
                     <div class="form-group">
                         <label for="square_feet">Square Feet *</label>
                         <input type="number" id="square_feet" name="square_feet" required min="100" placeholder="1850">
+                        <small style="color:#a0aec0;">Not sure? A rough estimate is fine — you can refine it later.</small>
                     </div>
                 </div>
                 <div class="form-row">
@@ -153,17 +195,12 @@
                         <label for="condition">Condition *</label>
                         <select id="condition" name="condition" required>
                             <option value="">Select...</option>
-                            <option value="move_in_ready">Move-In Ready</option>
-                            <option value="needs_repairs">Needs Repairs</option>
-                            <option value="significant_repairs">Significant Repairs</option>
+                            <option value="move_in_ready">Move-In Ready ✨</option>
+                            <option value="needs_repairs">Needs Repairs 🔧</option>
+                            <option value="significant_repairs">Significant Repairs 🏚️</option>
                         </select>
                     </div>
                 </div>
-            </div>
-
-            <!-- Pricing & Timeline -->
-            <div class="form-section">
-                <h2 class="section-title">💰 Price & Timeline</h2>
                 <div class="form-row single">
                     <div class="form-group">
                         <label for="asking_price">Asking Price ($) *</label>
@@ -172,21 +209,22 @@
                 </div>
                 <div class="form-row single">
                     <div class="form-group">
-                        <label for="timeline">When do you want to sell? *</label>
+                        <label for="timeline">When would you like to sell? *</label>
                         <select id="timeline" name="timeline" required>
                             <option value="">Select...</option>
                             <option value="asap">ASAP (within 7 days)</option>
                             <option value="30_days">Within 30 Days</option>
                             <option value="60_days">Within 60 Days</option>
-                            <option value="flexible">Flexible / No Rush</option>
+                            <option value="flexible">Flexible / No Rush 🕊️</option>
                         </select>
                     </div>
                 </div>
             </div>
 
-            <!-- Contact Info -->
-            <div class="form-section">
-                <h2 class="section-title">📞 Your Information</h2>
+            <!-- STEP 3: Contact -->
+            <div class="step-panel" id="panel-3">
+                <h2 class="section-title">📞 How can we reach you?</h2>
+                <p class="section-hint">Almost done! Your contact info is never shown publicly — buyers only see it after they make an offer you're interested in.</p>
                 <div class="form-row single">
                     <div class="form-group">
                         <label for="seller_name">Full Name *</label>
@@ -205,41 +243,109 @@
                 </div>
             </div>
 
-            <button type="submit" class="btn-submit">Submit My Home →</button>
+            <!-- Wizard navigation -->
+            <div class="wizard-nav" id="nav-step-1">
+                <button type="button" class="btn-continue" onclick="goTo(2)">Next: Home details →</button>
+            </div>
+            <div class="wizard-nav" id="nav-step-2" style="display:none;">
+                <button type="button" class="btn-back" onclick="goTo(1)">← Back</button>
+                <button type="button" class="btn-continue" onclick="goTo(3)">Next: Contact info →</button>
+            </div>
+            <div class="wizard-nav" id="nav-step-3" style="display:none;">
+                <button type="button" class="btn-back" onclick="goTo(2)">← Back</button>
+                <button type="submit" class="btn-continue">Submit My Home 🎉</button>
+            </div>
         </form>
+        <p class="time-hint" id="time-hint">Step 1 of 3 · You can go back and change anything before submitting.</p>
+
+        <!-- Success card (shown after submit) -->
+        <div class="success-card" id="success-card" style="display:none; margin-top: 40px;">
+            <div class="success-emoji">🎉</div>
+            <h2>Your home is listed!</h2>
+            <span class="success-id" id="listing-id"></span>
+            <ul class="next-steps">
+                <li><strong>Verified cash buyers</strong> are reviewing your listing right now.</li>
+                <li>You'll get offers straight to <strong id="confirm-email">your email</strong> — typically within a few days.</li>
+                <li>Compare the offers side-by-side on your dashboard. <strong>No obligation</strong> — walk away anytime.</li>
+            </ul>
+            <div class="success-actions">
+                <a href="/dashboard" class="btn-continue" style="max-width:none; text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Go to My Dashboard →</a>
+                <a href="/" class="btn-back" style="text-decoration:none; margin-right:0;">Back to Home</a>
+            </div>
+        </div>
     </div>
 
     <script>
+        let currentStep = 1;
+        const stepNames = ['Location', 'Home details', 'Contact'];
+
+        function goTo(step) {
+            // Validate required fields on the panel we're leaving
+            if (step > currentStep) {
+                for (const input of document.getElementById('panel-' + currentStep).querySelectorAll('[name]')) {
+                    if (!input.checkValidity()) { input.reportValidity(); return; }
+                }
+            }
+            document.getElementById('panel-' + currentStep).classList.remove('visible');
+            document.getElementById('nav-step-' + currentStep).style.display = 'none';
+
+            currentStep = step;
+            document.getElementById('panel-' + currentStep).classList.add('visible');
+            document.getElementById('nav-step-' + currentStep).style.display = 'flex';
+
+            // Stepper visuals
+            for (let i = 1; i <= 3; i++) {
+                const dot = document.getElementById('dot-' + i);
+                dot.classList.toggle('active', i === currentStep);
+                dot.classList.toggle('done', i < currentStep);
+                if (i < currentStep) dot.querySelector('.step-num').textContent = '✓';
+                else dot.querySelector('.step-num').textContent = String(i);
+            }
+            document.getElementById('time-hint').textContent = 'Step ' + currentStep + ' of 3 · You can go back and change anything before submitting.';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         document.getElementById('home-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            
+
+            // Final validation across all steps
+            for (const input of e.target.querySelectorAll('[name]')) {
+                if (!input.checkValidity()) {
+                    const panel = input.closest('.step-panel').id.split('-')[1];
+                    goTo(parseInt(panel));
+                    return;
+                }
+            }
+
             const formData = new FormData(e.target);
             const data = Object.fromEntries(formData.entries());
-            
-            // Convert numeric fields
             data.bedrooms = parseInt(data.bedrooms);
             data.bathrooms = parseFloat(data.bathrooms);
             data.square_feet = parseInt(data.square_feet);
             data.asking_price = parseFloat(data.asking_price);
             data.status = 'submitted';
-            
+
             try {
                 const res = await fetch('/api/homes', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(data),
                 });
-                
                 if (res.ok) {
                     const result = await res.json();
-                    alert(`✅ Your home has been listed! (ID: ${result.home_id})\n\nWe'll connect you with verified cash buyers soon.`);
-                    window.location.href = '/dashboard';
+                    e.target.style.display = 'none';
+                    document.getElementById('time-hint').style.display = 'none';
+                    document.querySelector('.steps-bar').style.display = 'none';
+                    document.getElementById('listing-id').textContent = 'Listing ID #' + result.home_id;
+                    document.getElementById('confirm-email').textContent = data.seller_email;
+                    document.getElementById('success-card').style.display = 'block';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                 } else {
-                    const error = await res.json();
-                    alert('Error: ' + (error.detail || 'Something went wrong'));
+                    const error = await res.json().catch(() => ({}));
+                    alert('Hmm, something went wrong: ' + (error.detail || 'Please try again in a moment.'));
                 }
             } catch (err) {
-                alert('Failed to submit. Please try again.');
+                alert('Connection hiccup — please check your internet and try again.');
             }
         });
     </script>

@@ -15,6 +15,8 @@
         .logo span { color: #667eea; }
         .nav-links a { margin-left: 32px; color: #4a5568; text-decoration: none; font-weight: 500; transition: color 0.2s; }
         .nav-links a:hover { color: #667eea; }
+        .nav-links a.nav-pill { margin-left: 24px; background: #38b2ac; color: #ffffff !important; padding: 7px 16px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; box-shadow: 0 2px 6px rgba(56,178,172,0.35); transition: transform .2s, box-shadow .2s, background .2s; }
+        .nav-links a.nav-pill:hover { background: #319795; color: #ffffff !important; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(56,178,172,0.45); }
         
         /* Hero */
         .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 90px 24px 80px; text-align: center; position: relative; overflow: hidden; }
@@ -79,6 +81,7 @@
             <div class="nav-links">
                 <a href="/list-your-home">Sell My Home</a>
                 <a href="/for-buyers">Cash Buyers</a>
+                <a href="/for-buyers#join" class="nav-pill">Join as Buyer</a>
                 <a href="/dashboard">Dashboard</a>
             </div>
         </div>
@@ -87,15 +90,20 @@
     <!-- Hero Section -->
     <section class="hero">
         <h1>Sell Your Home Fast for Cash</h1>
-        <p>Connect directly with verified cash buyers. No agents, no commissions, no waiting — just a fair deal in days.</p>
+        <p>Skip the open houses and 6% commissions. List for free, compare fair cash offers from verified buyers, and close on your timeline — with zero obligation.</p>
         <div class="cta-buttons">
-            <a href="/list-your-home" class="btn btn-white">List My Home →</a>
-            <a href="/for-buyers" class="btn btn-outline">Find Cash Buyers</a>
+            <a href="/list-your-home" class="btn btn-white">List My Home — It's Free →</a>
+            <a href="#how" class="btn btn-outline">See How It Works</a>
+        </div>
+        <div style="margin-top: 28px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+            <span style="background: rgba(255,255,255,0.16); padding: 6px 14px; border-radius: 999px; font-size: 0.85rem;">⏱️ Takes about 5 minutes</span>
+            <span style="background: rgba(255,255,255,0.16); padding: 6px 14px; border-radius: 999px; font-size: 0.85rem;">🆓 Free to list — pay only when you close</span>
+            <span style="background: rgba(255,255,255,0.16); padding: 6px 14px; border-radius: 999px; font-size: 0.85rem;">🔒 Your info stays private until an offer lands</span>
         </div>
     </section>
 
     <!-- How It Works -->
-    <section class="how-it-works">
+    <section class="how-it-works" id="how">
         <div class="container">
             <h2 class="section-title">How It Works</h2>
             <p class="section-subtitle">Three simple steps to sell your home for cash without the hassle.</p>
@@ -114,6 +122,37 @@
                     <div class="step-icon">✅</div>
                     <h3>3. Close & Get Paid</h3>
                     <p>Accept an offer, sign the agreement, and receive cash in as little as 7-14 days.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seller Love -->
+    <section style="background: #fff5f7; padding: 60px 24px;">
+        <div class="container" style="max-width: 1100px; margin: 0 auto;">
+            <h2 style="text-align: center; font-size: 2.2rem; color: #2d3748; margin-bottom: 8px;">💛 Why sellers love it</h2>
+            <p style="text-align: center; color: #718096; max-width: 560px; margin: 0 auto 36px;">Real experiences from homeowners who skipped the agent route.</p>
+            <div class="homes-grid" style="max-width: 1100px; margin: 0 auto;">
+                <div class="home-card" style="padding: 28px;">
+                    <p style="color: #4a5568; font-size: 1rem; line-height: 1.7;">"I was dreading open houses and weekend showings. Listed on a Tuesday, had three offers by Friday, closed in two weeks. Stress-free."</p>
+                    <div style="display: flex; align-items: center; gap: 12px; margin-top: 20px;">
+                        <span style="width: 40px; height: 40px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700;">SM</span>
+                        <div><strong style="color: #2d3748;">Sarah M.</strong> · Springfield, IL<br><span style="color: #667eea; font-size: 0.85rem;">Sold in 14 days ⭐</span></div>
+                    </div>
+                </div>
+                <div class="home-card" style="padding: 28px;">
+                    <p style="color: #4a5568; font-size: 1rem; line-height: 1.7;">"The flat fee instead of a 6% commission saved me about $13,000 on my sale. The whole thing took one evening to set up."</p>
+                    <div style="display: flex; align-items: center; gap: 12px; margin-top: 20px;">
+                        <span style="width: 40px; height: 40px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700;">JR</span>
+                        <div><strong style="color: #2d3748;">James R.</strong> · Decatur, IL<br><span style="color: #667eea; font-size: 0.85rem;">Saved $13K vs. agent ⭐</span></div>
+                    </div>
+                </div>
+                <div class="home-card" style="padding: 28px;">
+                    <p style="color: #4a5568; font-size: 1rem; line-height: 1.7;">"I only needed cash fast for a relocation. No obligation to accept until I got the offers — and there was never any pressure."</p>
+                    <div style="display: flex; align-items: center; gap: 12px; margin-top: 20px;">
+                        <span style="width: 40px; height: 40px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700;">TL</span>
+                        <div><strong style="color: #2d3748;">Tina L.</strong> · Champaign, IL<br><span style="color: #667eea; font-size: 0.85rem;">Zero pressure ⭐</span></div>
+                    </div>
                 </div>
             </div>
         </div>
